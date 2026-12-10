@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Yeat Lyrics Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea; --bg2:#ece7db; --panel:#fffdf7; --panel2:#f8f4ea;
+    --ink:#17150f; --ink2:#4c4740; --muted:#7a7365;
+    --line:#d8d0bf; --line2:#c4baa2;
+    --accent:#b45309; --accent-ink:#92400e; --accent-bg:#fef3c7;
+    --red:#b91c1c; --green:#166534;
+    --chip:#17150f; --chip-ink:#f4f1ea;
+    --shadow:0 1px 2px rgba(23,21,15,.06),0 8px 24px rgba(23,21,15,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0c0a; --bg2:#131109; --panel:#171512; --panel2:#1d1a15;
+      --ink:#f2ede0; --ink2:#c9c2b0; --muted:#9a917e;
+      --line:#2e2a22; --line2:#453e30;
+      --accent:#f59e0b; --accent-ink:#fbbf24; --accent-bg:#2a2008;
+      --red:#f87171; --green:#4ade80;
+      --chip:#f2ede0; --chip-ink:#17150f;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink);text-underline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px;border-bottom:2px solid var(--ink)}
+  .hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .tagline{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .bell{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ink2)}
+  .bell svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2}
+  h1{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(52px,10vw,104px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px}
+  h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .hero-sub{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);max-width:46em;margin:10px 0 0}
+  .hero-sub strong{color:var(--ink)}
+  .verdict{margin:26px 0 0;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .verdict p{margin:0;font-size:16.5px}
+  .verdict .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);display:block;margin-bottom:6px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 4px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .stat b{font-family:"Anton",sans-serif;font-weight:400;font-size:34px;display:block;line-height:1}
+  .stat span{font-size:13px;color:var(--muted)}
+  .conf{font-size:13px;color:var(--muted);margin:14px 0 0}
+  .conf b{color:var(--ink2)}
+
+  /* ---------- nav ---------- */
+  nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-top:26px}
+  nav.toc .row{display:flex;gap:8px;flex-wrap:wrap}
+  nav.toc a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{color:var(--ink);border-color:var(--line2)}
+
+  section{padding:44px 0 0}
+  h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(30px,5vw,44px);text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0 0 6px}
+  h2 .n{color:var(--accent);-webkit-text-stroke:0}
+  .sec-lede{color:var(--ink2);max-width:44em;margin:0 0 20px}
+  h3{font-size:18px;margin:0 0 6px}
+  .src{font-size:12.5px;color:var(--muted)}
+  .src a{color:var(--muted)}
+
+  /* ---------- discography ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .filters button{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);padding:7px 14px;border-radius:999px}
+  .filters button[aria-pressed="true"]{background:var(--chip);color:var(--chip-ink);border-color:var(--chip)}
+  .tl{border-top:1px solid var(--line)}
+  .release{display:grid;grid-template-columns:118px 1fr auto;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+  .release .date{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+  .release .name{font-weight:700;font-size:16.5px}
+  .release .note{color:var(--ink2);font-size:14.5px;margin-top:2px}
+  .badge{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);border-radius:6px;padding:3px 8px;color:var(--ink2);white-space:nowrap}
+  .badge.album{border-color:var(--accent);color:var(--accent-ink)}
+  .hidden{display:none!important}
+
+  /* album cards */
+  .albums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .album{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .album.wide{grid-column:1/-1}
+  .album .yr{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent-ink);letter-spacing:.1em;text-transform:uppercase}
+  .album h3{font-size:19px;margin:4px 0 6px}
+  .album p{margin:0;color:var(--ink2);font-size:14.5px}
+  .album p + p{margin-top:8px}
+
+  /* ---------- glossary ---------- */
+  .searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .searchbar input{flex:1;min-width:220px;font:inherit;padding:11px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px}
+  .gcard .w{font-weight:700;font-size:17px}
+  .gcard .m{color:var(--ink2);font-size:14px;margin-top:3px}
+  .gcard .u{color:var(--muted);font-size:13px;margin-top:6px}
+  .conf-pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-top:9px}
+  .conf-pill.high{background:var(--accent-bg);color:var(--accent-ink)}
+  .conf-pill.med{border:1px solid var(--line2);color:var(--ink2)}
+  .conf-pill.low{border:1px dashed var(--line2);color:var(--muted)}
+  .empty-note{color:var(--muted);font-size:14.5px;padding:14px 0}
+
+  /* ---------- flow ---------- */
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .fcard .num{font-family:"Anton",sans-serif;font-size:26px;color:var(--accent)}
+  .fcard p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+  .quote{font-style:italic;color:var(--ink)}
+  .hookdemo{background:var(--chip);color:var(--chip-ink);border-radius:var(--radius);padding:22px;margin-top:14px}
+  .hookdemo .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .hookdemo .big{font-family:"Anton",sans-serif;font-size:clamp(24px,4.5vw,38px);text-transform:uppercase;line-height:1.15;margin:8px 0}
+  .hookdemo p{margin:0;opacity:.8;font-size:14.5px;max-width:44em}
+
+  /* ---------- themes ---------- */
+  .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .theme{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:var(--panel2)}
+  .theme h3{font-size:16px}
+  .theme .imgs{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent-ink)}
+  .theme p{margin:6px 0 0;color:var(--ink2);font-size:14px}
+  .absent{margin-top:14px;border:1px dashed var(--line2);border-radius:var(--radius);padding:14px 18px;color:var(--ink2);font-size:14.5px}
+  .absent b{color:var(--ink)}
+
+  /* ---------- songs ---------- */
+  .songs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .song{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .song .t{font-weight:700;font-size:16px}
+  .song .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+  .song p{margin:6px 0 0;color:var(--ink2);font-size:14px}
+  .song .steal{margin-top:8px;font-size:14px;color:var(--ink)}
+  .song .steal b{color:var(--accent-ink);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block}
+
+  /* ---------- payday ---------- */
+  .payday{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+  .payday h2{margin-bottom:2px}
+  .tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .tempo .cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .tempo b{font-family:"Anton",sans-serif;font-weight:400;font-size:28px;display:block}
+  .tempo span{font-size:13px;color:var(--muted)}
+  .devices{counter-reset:dev;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .device{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:var(--panel2)}
+  .device h3{font-size:15.5px}
+  .device p{margin:0;color:var(--ink2);font-size:14px}
+  .device code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--accent-bg);color:var(--accent-ink);padding:1px 6px;border-radius:5px}
+  .skel{margin-top:22px}
+  .skel-row{display:grid;grid-template-columns:86px 170px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
+  .skel-row:last-child{border-bottom:none}
+  .skel-row .time{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+  .skel-row .part{font-weight:700}
+  .skel-row .desc{color:var(--ink2)}
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .dd{border-radius:12px;padding:16px 18px}
+  .dd.do{background:var(--accent-bg)}
+  .dd.dont{border:1px solid var(--line2)}
+  .dd h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+  .dd ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+  .dd li{margin:5px 0}
+  .exercise{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .exercise ol{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px}
+  .exercise li{margin:5px 0}
+  .builder{margin-top:22px;background:var(--chip);color:var(--chip-ink);border-radius:12px;padding:20px}
+  .builder h3{color:inherit}
+  .builder p{opacity:.8;font-size:14px;margin:0 0 12px}
+  .builder .fields{display:flex;flex-wrap:wrap;gap:8px}
+  .builder input{font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;min-width:150px;flex:1}
+  .builder input::placeholder{color:inherit;opacity:.5}
+  .builder .out{font-family:"Anton",sans-serif;font-size:clamp(20px,3.6vw,30px);text-transform:uppercase;line-height:1.25;margin-top:16px;min-height:1.2em}
+  .builder button{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:none;border-radius:8px;padding:10px 16px;background:var(--accent);color:#17150f}
+
+  /* ---------- caveats / sources ---------- */
+  .caveats{border:1px solid var(--line2);border-radius:var(--radius);padding:20px 22px;background:var(--panel2)}
+  .caveats ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:14.5px}
+  .caveats li{margin:7px 0}
+  .caveats b{color:var(--ink)}
+  .sources{font-size:13.5px;color:var(--muted)}
+  .sources li{margin:5px 0}
+  .sources a{word-break:break-all}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+  @media (max-width:820px){
+    .stats{grid-template-columns:1fr 1fr}
+    .albums,.flow,.themes,.songs,.devices,.dodont{grid-template-columns:1fr}
+    .gloss{grid-template-columns:1fr 1fr}
+    .tempo{grid-template-columns:1fr}
+    .release{grid-template-columns:1fr auto}
+    .release .date{grid-column:1/-1}
+    .skel-row{grid-template-columns:64px 1fr}
+    .skel-row .desc{grid-column:2}
+  }
+  @media (max-width:520px){ .gloss{grid-template-columns:1fr} .payday{padding:18px} }
+
+  /* ---------- Super Muse login (buttons only, no background) ---------- */
+  .sm-login{position:relative;padding:22px 0 0}
+  .sm-btnrow{display:flex;gap:10px}
+  .sm-btn{flex:1;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:14px 20px;min-height:52px;transition:background .15s ease}
+  .sm-btn:hover{background:var(--panel2)}
+  .sm-btn:active{transform:scale(.99)}
+  .sm-close{position:absolute;right:0;top:22px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:18px;line-height:1;cursor:pointer;background:var(--panel);color:var(--ink2);border:1px solid var(--line);border-radius:999px}
+  .sm-close:hover{color:var(--ink);background:var(--panel2)}
+  .sm-head{text-align:center;padding:4px 44px 0}
+  .sm-head h2{font-family:"Archivo",sans-serif;font-size:24px;font-weight:700;text-transform:none;letter-spacing:0;line-height:1.2;margin:0}
+  .sm-head p{color:var(--ink2);font-size:14.5px;max-width:34em;margin:6px auto 0}
+  .sm-form{max-width:480px;margin:20px auto 0;display:flex;flex-direction:column;gap:16px}
+  .sm-field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .sm-field label .hint{font-weight:500;color:var(--muted);margin-left:4px}
+  .sm-inputwrap{position:relative}
+  .sm-inputwrap input{width:100%;font:inherit;font-size:16px;padding:12px 64px 12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .sm-inputwrap input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .sm-show{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;border:none;color:var(--accent-ink);padding:8px 10px;min-height:36px}
+  .sm-gate{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:14px 16px;margin:0}
+  .sm-gate label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
+  .sm-gate label + label{margin-top:12px}
+  .sm-gate input[type="checkbox"]{width:20px;height:20px;flex-shrink:0;margin:1px 0 0;cursor:pointer;accent-color:var(--accent)}
+  .sm-termslink{font:inherit;font-weight:700;color:var(--accent-ink);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .sm-terms{margin-top:12px;max-height:176px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2)}
+  .sm-terms p{margin:0;font-weight:700;color:var(--ink)}
+  .sm-terms ul{margin:6px 0 0;padding-left:18px}
+  .sm-terms li{margin:5px 0}
+  .sm-status{margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .sm-status.ok{color:var(--green)}
+  .sm-error{margin:0;border:1px solid var(--red);border-radius:10px;background:var(--panel);padding:12px 14px;font-size:14px;font-weight:500;color:var(--red)}
+  .sm-actions{display:flex;gap:10px}
+  .sm-submit{flex:1;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:none;border-radius:12px;padding:14px 20px;min-height:52px;background:var(--chip);color:var(--chip-ink)}
+  .sm-submit:disabled{background:var(--panel2);color:var(--muted);cursor:not-allowed}
+  .sm-switch{flex-shrink:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:14px 20px;min-height:52px}
+  .sm-switch:hover{background:var(--panel2)}
+  .sm-note{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+  .sm-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+  .sm-signed{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:480px;margin:0 auto}
+  .sm-avatar{width:48px;height:48px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:#fff;font-size:19px;font-weight:700}
+  .sm-signed .who{min-width:0;flex:1}
+  .sm-signed .who b{display:block;font-size:15.5px;overflow-wrap:anywhere}
+  .sm-signed .who span{display:block;font-size:12.5px;color:var(--muted)}
+  .sm-logout{font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 16px;min-height:44px}
+  .sm-logout:hover{background:var(--panel2)}
+  @media (max-width:520px){ .sm-actions{flex-direction:column} .sm-switch{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= SUPER MUSE LOGIN ================= -->
+  <div class="sm-login" aria-label="Super Muse login">
+    <!-- Buttons only — no background, no card -->
+    <div class="sm-btnrow" id="smBtnRow">
+      <button type="button" class="sm-btn" id="smOpenLogin" aria-expanded="false">Log in</button>
+      <button type="button" class="sm-btn" id="smOpenSignup" aria-expanded="false">Sign up</button>
+    </div>
+
+    <!-- Revealed form -->
+    <div id="smFormWrap" class="hidden">
+      <button type="button" class="sm-close" id="smClose" aria-label="Close the form and go back to the buttons">&times;</button>
+      <div class="sm-head">
+        <h2 id="smTitle">Welcome back</h2>
+        <p id="smSub">Enter your email and password, verify you&rsquo;re 18+ and agree to the terms, and the Log in button unlocks.</p>
+      </div>
+      <form class="sm-form" id="smForm" novalidate>
+        <div class="sm-field">
+          <label for="smEmail">Email</label>
+          <div class="sm-inputwrap">
+            <input id="smEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="sm-field">
+          <label for="smPassword">Password<span class="hint" id="smPwHint"></span></label>
+          <div class="sm-inputwrap">
+            <input id="smPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" class="sm-show" id="smShowPw" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <fieldset class="sm-gate">
+          <legend class="hidden">Age and terms verification</legend>
+          <label for="smAge">
+            <input id="smAge" type="checkbox">
+            <span>I confirm I am 18 years or older.</span>
+          </label>
+          <label for="smTerms">
+            <input id="smTerms" type="checkbox">
+            <span>I agree to the <button type="button" class="sm-termslink" id="smTermsToggle" aria-expanded="false">Terms &amp; Conditions</button></span>
+          </label>
+          <div class="sm-terms hidden" id="smTermsPanel">
+            <p>Terms &amp; Conditions</p>
+            <ul>
+              <li>You must be 18 years or older to create an account or log in.</li>
+              <li>One account per person. Keep your password private — you are responsible for activity on your account.</li>
+              <li>Passwords are never stored in plain text.</li>
+              <li>Your profile is yours alone: only your own login can view or change it.</li>
+              <li>Do not use this login to access anyone else&rsquo;s account or data.</li>
+              <li>These terms can change; continuing to log in means you accept the current version.</li>
+            </ul>
+          </div>
+          <p class="sm-status" id="smStatus" aria-live="polite">Check both boxes to unlock the Log in button.</p>
+        </fieldset>
+
+        <p class="sm-error hidden" id="smError" role="alert"></p>
+
+        <div class="sm-actions">
+          <button type="submit" class="sm-submit" id="smSubmit" disabled>Log in</button>
+          <button type="button" class="sm-switch" id="smSwitch">Sign up</button>
+        </div>
+        <p class="sm-note" id="smNote">No account yet? Tap Sign up to open the sign up form.</p>
+      </form>
+      <p class="sm-foot">Passwords are hashed — never stored in plain text.</p>
+    </div>
+
+    <!-- Signed-in state (this session only) -->
+    <div id="smSigned" class="hidden">
+      <div class="sm-signed">
+        <span class="sm-avatar" id="smAvatar" aria-hidden="true">U</span>
+        <span class="who"><b id="smWho">Signed in</b><span>Signed in with Super Muse</span></span>
+        <button type="button" class="sm-logout" id="smLogout">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="tagline">Lyrics study · every era, every project</span>
+      <span class="bell"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> “here's a bell” — then it rings all track</span>
+    </div>
+    <h1>Yeat<br><span class="out">Lyrics</span> Study</h1>
+    <p class="hero-sub">Yeat — Noah Olivier Smith, born 26 February 2000, Irvine, California — is a rage / experimental-trap rapper whose lyrics are <strong>not storytelling. They are sound, chant, and world-building.</strong> This page studies the whole run: the discography, the invented language, the flow system, the image system, and how the method transfers to a dark late-night trap beat.</p>
+
+    <div class="verdict">
+      <span class="k">The finding, in one line</span>
+      <p>He repeats a small, portable toolkit: a made-up lexicon, money / car / drug / fashion images stacked in short rhyming bursts, paranoid distrust of everyone outside the circle, and hooks built on one phrase repeated until it becomes a chant. He almost never writes lyrics — he freestyles and punches in, alone, following the beat's mood, and treats ad-libs as instruments. <strong>Don't copy his lines. Copy his method.</strong></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>6</b><span>studio albums</span></div>
+      <div class="stat"><b>5</b><span>mixtapes</span></div>
+      <div class="stat"><b>8</b><span>EPs</span></div>
+      <div class="stat"><b>26</b><span>singles</span></div>
+    </div>
+    <p class="conf"><b>Confidence:</b> High for discography dates, chart peaks, style, the slang definitions of <i>twizzy / Tonka / geek</i>, and the freestyle process. Medium for rarer coinages (<i>shmunk, chonka, wonky, krank</i>) — fan-inferred, no authoritative Yeat dictionary exists. Low / unverified for per-song BPMs, exact line counts, and some 2025–26 feature credits. Counts and dates: Wikipedia discography, read 6 Nov 2026.</p>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="row">
+      <a href="#discography">Discography</a>
+      <a href="#albums">Album by album</a>
+      <a href="#glossary">The language</a>
+      <a href="#flow">Flow &amp; rhyme</a>
+      <a href="#themes">Themes</a>
+      <a href="#songs">Key songs</a>
+      <a href="#payday">For PAYDAY</a>
+      <a href="#caveats">Not verified</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+
+  <!-- ================= DISCOGRAPHY ================= -->
+  <section id="discography">
+    <h2><span class="n">01</span> Discography</h2>
+    <p class="sec-lede">He began as Lil Yeat in 2015 (those releases have since been deleted), first appeared as Yeat with “Brink” on Elevator on 30 June 2018, and released his debut EP <i>Deep Blue Strips</i> on 20 September 2018. Filter the full run:</p>
+
+    <div class="filters" role="group" aria-label="Filter releases by type">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="album" aria-pressed="false">Studio albums</button>
+      <button type="button" data-filter="mixtape" aria-pressed="false">Mixtapes</button>
+      <button type="button" data-filter="ep" aria-pressed="false">EPs</button>
+      <button type="button" data-filter="single" aria-pressed="false">Singles &amp; features</button>
+    </div>
+
+    <div class="tl" id="timeline">
+      <div class="release" data-type="ep"><span class="date">20 Sep 2018</span><div><span class="name">Deep Blue Strips</span><div class="note">Debut EP, StreamCut. No chart entry.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="mixtape"><span class="date">9 Jan 2019</span><div><span class="name">Wake Up Call</span><div class="note">Debut mixtape.</div></div><span class="badge">Mixtape</span></div>
+      <div class="release" data-type="ep"><span class="date">18 Jul 2019</span><div><span class="name">Different Creature</span><div class="note">Second EP.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="mixtape"><span class="date">3 Jan 2020</span><div><span class="name">I'm So Me</span><div class="note">Second mixtape.</div></div><span class="badge">Mixtape</span></div>
+      <div class="release" data-type="ep"><span class="date">18 Apr 2020</span><div><span class="name">We Us</span><div class="note">Self-released, digital only.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="ep"><span class="date">11 Sep 2020</span><div><span class="name">Hold On</span><div class="note">Self-released.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="mixtape"><span class="date">2 Apr 2021</span><div><span class="name">Alivë</span><div class="note">Through new label Twizzy Rich; the bridge to the rage sound.</div></div><span class="badge">Mixtape</span></div>
+      <div class="release" data-type="mixtape"><span class="date">Jun 2021 *</span><div><span class="name">4L</span><div class="note">Breakthrough. TikTok traction; includes “Sorry Bout That” and “Money Twerk”. *Date discrepancy: discography table says 10 Jun, the main Yeat page says 11 Jun.</div></div><span class="badge">Mixtape</span></div>
+      <div class="release" data-type="ep"><span class="date">5 Aug 2021</span><div><span class="name">Trëndi</span><div class="note">“Mad Bout That”, “Fukit”; increased success.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="album"><span class="date">10 Sep 2021</span><div><span class="name">Up 2 Më</span><div class="note">Studio album 1 — Interscope one-album deal. Debuted on the Billboard 200 at 183, peaked 58. “Money So Big” (Hot 100 No. 95, Platinum), “Gët Busy” (Gold).</div></div><span class="badge album">Album 1</span></div>
+      <div class="release" data-type="album"><span class="date">18 Feb 2022</span><div><span class="name">2 Alivë</span><div class="note">Studio album 2 — Geffen / Interscope / Field Trip / Listen to the Kids / Twizzy Rich. Billboard 200 No. 6, RIAA Gold. 20 tracks.</div></div><span class="badge album">Album 2</span></div>
+      <div class="release" data-type="album"><span class="date">1 Apr 2022</span><div><span class="name">2 Alivë (Geëk Pack)</span><div class="note">Deluxe — 29 tracks total, incl. “3G” and “Big Tonka”, both ft. Lil Uzi Vert.</div></div><span class="badge album">Deluxe</span></div>
+      <div class="release" data-type="single"><span class="date">28 Jun 2022</span><div><span class="name">“Rich Minion”</span><div class="note">Non-album single, commissioned for the Lyrical Lemonade trailer for <i>Minions: The Rise of Gru</i>; GentleMinions meme; Hot 100 No. 99.</div></div><span class="badge">Single</span></div>
+      <div class="release" data-type="ep"><span class="date">9 Sep 2022</span><div><span class="name">Lyfë</span><div class="note">EP — Billboard 200 No. 10, RIAA Gold. Lead single “Talk” (2 Sep 2022, Hot 100 No. 42, Platinum).</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="album"><span class="date">24 Feb 2023</span><div><span class="name">AftërLyfe</span><div class="note">Studio album 3 — Billboard 200 No. 4, No. 1 Rap Albums. 22 tracks, 67 minutes.</div></div><span class="badge album">Album 3</span></div>
+      <div class="release" data-type="single"><span class="date">6 Oct 2023</span><div><span class="name">“IDGAF” — Drake ft. Yeat</span><div class="note">Feature on <i>For All the Dogs</i>. His biggest song: Hot 100 No. 2, Billboard Global 200 No. 1, his first top-10 Hot 100 entry.</div></div><span class="badge">Feature</span></div>
+      <div class="release" data-type="album"><span class="date">16 Feb 2024</span><div><span class="name">2093</span><div class="note">Studio album 4 — Capitol / Field Trip / Lyfestyle Corp. Billboard 200 No. 2. <i>2093 (P2)</i> followed the next day (with Drake), <i>2093 (P3)</i> days later.</div></div><span class="badge album">Album 4</span></div>
+      <div class="release" data-type="single"><span class="date">3 May 2024</span><div><span class="name">“King Tonka” / “Heavy Stunts” ft. Don Toliver</span><div class="note">Post-<i>2093</i> singles.</div></div><span class="badge">Singles</span></div>
+      <div class="release" data-type="album"><span class="date">18 Oct 2024</span><div><span class="name">Lyfestyle</span><div class="note">Studio album 5 — Billboard 200 No. 1, his first No. 1 (89,000 units, 60,000 pure).</div></div><span class="badge album">Album 5</span></div>
+      <div class="release" data-type="ep"><span class="date">1 Aug 2025</span><div><span class="name">Dangerous Summer</span><div class="note">EP — Billboard 200 No. 9. Lead single “I'm Yeat” (18 Jul 2025, with BNYX). 11 songs, ft. FKA twigs, Don Toliver, SahBabii. Also 2025 singles “The Bell” and “Feël no wayz (Yeat mix)”.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="album"><span class="date">27 Mar 2026</span><div><span class="name">ADL</span><div class="note">Studio album 6, double album — <i>A Dangerous Lyfe</i> + <i>A Dangerous Love</i>. Billboard 200 No. 5, his 7th top-10.</div></div><span class="badge album">Album 6</span></div>
+      <div class="release" data-type="ep"><span class="date">18 Sep 2026</span><div><span class="name">Cocoon</span><div class="note">EP — 7 tracks, 16 minutes. Billboard 200 No. 88 (~14,000 units). Drake on “Miss My Dawg”.</div></div><span class="badge">EP</span></div>
+      <div class="release" data-type="mixtape"><span class="date">23 Oct 2026</span><div><span class="name">Luh Leakyz Vol. 1</span><div class="note">Mixtape / compilation — 14 tracks, 40 minutes, mostly leaks from 2021–2026, only guest Summrs. Billboard 200 No. 39.</div></div><span class="badge">Mixtape</span></div>
+    </div>
+
+    <p class="src" style="margin-top:14px">More singles &amp; features through 2026: “Still Countin” (11 Feb 2022, Cole Bennett video) · “Already Rich” (3 May 2023, leaked 2021 as “ard up”) · “My Wrist” ft. Young Thug (26 May 2023, Pi'erre Bourne) · “Bigger Then Everything” (10 Aug 2023, Cole Bennett video) · “5Brazy” ft. Quavo (2024) · “Dog House” with Drake &amp; Julia Wolf (2025, Hot 100 No. 53) · “Made It on Our Own” with EsDeeKid (26 Feb 2026) · “Let King Tonka Talk” with King Kylie (2026, <i>ADL</i> single) · “Fuëgo” (14 May 2026, on BNYX's <i>GENESIS FM</i>, with Bizarrap &amp; Peso Pluma) · “Million Dollar Minion” (17 Jun 2026, for <i>Minions &amp; Monsters</i>) · “On Nothing” (2026 — reported in secondary sources as a Travis Scott diss; intent unverified) · “Rendezvous” — Don Toliver ft. Yeat (2026, Hot 100 No. 30) · “Griddle” with Don Toliver (2026, Hot 100 No. 97). A Yeat + Don Toliver collaborative album was reported by <i>Pitchfork</i> in March 2025, then the statement was removed from the article — <b>not confirmed</b>.</p>
+    <p class="src">Producers who shape the lyric sound: BNYX (Working on Dying) — “Out thë Way”, “IDGAF” · Synthetic / Hologram collective — executive producer of <i>Lyfestyle</i>, working with Yeat since <i>4L</i>, ~80% of <i>Lyfestyle</i> · Trgc, benjicold, Flansie &amp; Skimayne (“Gët Busy”), GeoGotBands (“Luh Geek”), Dulio, Lukovic, Pi'erre Bourne. Frequent collaborators: Young Thug, Gunna, Lil Uzi Vert, Ken Carson, SeptembersRich, Summrs, Don Toliver, Lil Wayne, Future, NBA YoungBoy, Drake.</p>
+  </section>
+
+  <!-- ================= ALBUM BY ALBUM ================= -->
+  <section id="albums">
+    <h2><span class="n">02</span> Album by album</h2>
+    <p class="sec-lede">The arc in one line: <strong>invent a language → make it a chant → make it a world (<i>2093</i>) → polish the chant → try to split the chant in two (Lyfe vs. Love) → go back to the vault.</strong></p>
+
+    <div class="albums">
+      <article class="album wide">
+        <span class="yr">2018–2020 · Early work</span>
+        <h3>Deep Blue Strips → Hold On</h3>
+        <p>Cloud-rap / melodic trap, pre-rage. Less documented in mainstream sources; the surviving narrative is that Yeat was “cutting his teeth in the influential online rap collective Slayworld” and “always a little stranger than his peers” (<i>Pitchfork</i>, via Wikipedia). No canonical lyric anthology for this era was found — lyrics, if they survive, live on Genius / fan archives, not in reviewed sources, so any early-lyric claim is unverified. What <i>is</i> established: the invented-word habit predates fame (his father made up words when Yeat was a child), and the name Yeat itself was invented while high, to sound familiar.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Jun 2021 · Mixtape</span>
+        <h3>4L — the pivot</h3>
+        <p>Rage beats arrive; the voice becomes a percussive instrument. “Sorry Bout That” is the breakout — apologetic title, unapologetic flex in content; “Money Twerk” personifies money. Lyrical mode: short boasts, TikTok-length hooks, bell / synth stabs as punctuation. This is the template everything after refines.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Aug 2021 · EP</span>
+        <h3>Trëndi</h3>
+        <p>“Mad Bout That” introduces the signature bell sound in earnest; “Fukit” is dismissal as a hook. Lyrically even more compressed — the titles are attitudes, not sentences.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Sep 2021 · Album 1 · 22 tracks</span>
+        <h3>Up 2 Më — the viral debut</h3>
+        <p>Key tracks named in sources: “Cmon”, “Morning Mudd”, “Got Rich”, “Lët Ya Know”, “Stayëd Tha Same”, “Gët Busy”, “Rokstar”, “Monëy So Big”, “Turban”, “Swerved It”. Lyrical character: money as a living thing, cars as identity, copycats as birds / burgers. AllMusic / Qobuz: “packed with creative ideas on the brink of excellence” — the voice as a toy box, “chirping and glitching and howling for a Tonka truck on ‘Turban’”.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Feb 2022 · Album 2 · 20 tracks</span>
+        <h3>2 Alivë — professionalised</h3>
+        <p>“Poppin, Outsidë (ft. Young Thug), Rëal Six, Nvr Again, Luh Gëek, Rackz Got Më (ft. Gunna), Doublë, On Tha Linë, Jus Bëtter, Jump, Dnt Lië, Rollin, Taliban, Narcoticz, Call Më, Kant Dië, Gëek High, Luh M, Smooktobër, Still Countin.” Qobuz / AllMusic: he now “operates like a well-oiled machine, folding melodies, yelps, and basses into inventive pockets” — but the 20-song run is “undeniably bloated, padded out with some fairly one-dimensional material.” More guests, more polish, same lexicon — now with clearer pocket and call-and-response hooks. The <i>Geëk Pack</i> deluxe leans harder into the geek persona.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Sep 2022 · EP</span>
+        <h3>Lyfë — the tightest hit package</h3>
+        <p>“Talk” is a chart flex + fan-creed; “Flawlëss” ft. Lil Uzi Vert is an anaphora exercise (money on everything); “Out thë Way” is flow-over-meaning. Lyrically this is peak “list song”: cars, watches, drugs, in that order, repeated with small variations.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Feb 2023 · Album 3 · 22 tracks, 67 min</span>
+        <h3>AftërLyfe — maximalist, alter egos</h3>
+        <p>Only one real guest — YoungBoy Never Broke Again on “Shmunk”. The other “features” are Yeat himself pitch-shifted as <b>Kranky Kranky</b> (“Rav3 p4rty”, “Mëan Feen”) and <b>Luh Geeky</b> (“Now”). Qobuz: “Yeat seems to be drowning in bass during tracks like the overwhelming ‘Rav3 p4rty,’ and the bleary ‘Now’.” Lyrically darker and more paranoid, with more demonic / afterlife imagery and repetition as trance. “Back Up” is the clearest paranoia-drug loop: Percs at 5 a.m., “I ain't ever trust a soul” (per an AI-generated review summary — treat as interpretation, not a primary lyric source). A Talking Ben feature was reportedly planned for “How It Go” and did not make the album in that form — secondary report, unverified.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Feb 2024 · Album 4</span>
+        <h3>2093 — the concept break</h3>
+        <p>Experimental hip-hop, rage, electro-industrial, industrial hip-hop, trap. The theme, in Yeat's words: a “dystopian society” / “corporate police state”, teased with imagery inspired by <i>Nineteen Eighty-Four</i>. AllMusic: “filled with lyrics about a corporate police state, sometimes delivered first-person in the guise of an evil CEO” — the <b>Psycho CEO</b> persona. Metacritic 62/100; <i>Pitchfork</i> 5.8/10. Production is slower, more traditional instruments, voice more forward. Key tracks: “Psycho CEO” (Hot 100 No. 89), “Power Trip”, “Breathe” (Hot 100 No. 42, Gold), “If We Being Rëal” (Gold — rare emotional directness), “Lyfestylë” ft. Lil Wayne, “Stand On It” ft. Future. The flex vocabulary reframed at planetary scale — “I just poured a planet in my IV bag” (quoted in a review). The most useful Yeat album for a dark late-night mood: dystopia, not just party.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Oct 2024 · Album 5 · 22 tracks</span>
+        <h3>Lyfestyle — the return, polished</h3>
+        <p>Yeat: “<i>LYFESTYLE</i> [is] basically just my normal rap shit… It's not futuristic, it's not like a whole different world… the most polished I've ever came with the rap shit” (<i>The FADER</i>). A return to high-octane form, closer in sound and structure to <i>Up 2 Më</i>, with genre detours (“Gone 4 A Min”, “Forever Again”). Guests: Don Toliver, Kodak Black, Lil Durk, Summrs. Metacritic 63, <i>Pitchfork</i> 5.6, <i>Clash</i> 7/10. Wikipedia notes tracks were “mainly looped due to Yeat feeling rushed after the hate on… <i>2093</i>” — the artist himself framed it as a corrective.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Aug 2025 · EP · 11 songs</span>
+        <h3>Dangerous Summer</h3>
+        <p>Warm-up to <i>ADL</i>, described in secondary sources as a musical development, less repetitive than before — that phrasing comes from a fan wiki, not a critic, so treat it as reception, not fact. Features FKA twigs, Don Toliver, SahBabii; charted songs include “Put It Ong”, “Loco”, “Come n Go” (Hot 100 No. 93, Gold), “2Tone” with Don Toliver. Summer / tour / come-and-go transience — still money + drugs + distrust, with more melodic, R&amp;B-adjacent guests softening the edges.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Mar 2026 · Album 6 · Double</span>
+        <h3>ADL — A Dangerous Lyfe + A Dangerous Love</h3>
+        <p>The long-promised <i>A Dangerous Lyfe</i>, teased since April 2024. Reception in secondary sources is mixed-to-negative — fans calling it his worst work, critics noting it feels like an inferior <i>Dangerous Summer</i> without <i>2093</i>'s experimental spirit. Those are fan-wiki / Last.fm summaries, not professional reviews — provisional. Charted songs: “Purpose General”, “Face the Flame” (with YoungBoy Never Broke Again and Grimes), “Lose Control” (with Elton John — sample / interpolation, exact nature unverified), “Griddle” (with Don Toliver, Hot 100 No. 97). Feature credits conflict across sources (see <a href="#caveats">Not verified</a>) — don't assert “King Kylie” as a vocalist without a primary credit check. The two discs appear to split his two modes — dangerous-life vs. dangerous-love — but that split is an inference from the disc titles, not a verified track-by-track analysis.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Sep 2026 · EP · 7 tracks, 16 min</span>
+        <h3>Cocoon</h3>
+        <p>Recorded on the 2026 Love/Lyfe tour. A rage EP returning to his older style with pop sensibilities; mixed-to-negative reviews — praise for the Drake feature, criticism of the forced flow and sonic repetition. <i>Rolling Stone</i> 2/5: “flashes of the old Yeat — especially on ‘Miss My Dawg’ with Drake — but overall sounds repetitive, derivative.” Tracks named in sources: “Earnëd It”, “Miss My Dawg” ft. Drake, “Luh Birk”, “Tënnis”, “In2That”. A reset / cocoon metaphor — rebirth, earned-it defiance, missing his day-ones — but the lyric record is thin in reviewed sources.</p>
+      </article>
+
+      <article class="album">
+        <span class="yr">Oct 2026 · Mixtape · 14 tracks, 40 min</span>
+        <h3>Luh Leakyz Vol. 1 — the vault</h3>
+        <p>Vault compilation, not a new concept album: “Lil Krazy, Time Passëd, Liv Dis Lyfe, Real Trendsettër, When tha World Ends, MARCHING, SKLUB, u could, X with the Boot Up, Diseasë, HeliMAn, Countup (ft. Summrs), Martian, Last Day.” “Lil Krazy” brings back the bells and betrayal by former associates; “HeliMAn” is private jets; “Diseasë” answers haters. Described in one review (3.5/5) as preparation for a 7th album, <i>Reborn</i> — no date or tracklist announced; unverified.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= GLOSSARY ================= -->
+  <section id="glossary">
+    <h2><span class="n">03</span> The language</h2>
+    <p class="sec-lede">How he invents: take a familiar word, clip it, add a bouncy suffix (<i>-izzy, -y, -a, -unk, -onka</i>), or prefix <i>luh</i> (= lil / little). His father made up words when Yeat was a child; Yeat has said the same habit drives his lingo. The point is phonetic, not semantic — <strong>the invented word creates a rhyme where English has none</strong>, and marks who is inside the circle. An academic study of 5 songs from <i>2 Alivë (Geëk Pack)</i> found 41 slang tokens — roughly 8 per song. Slang isn't decoration here; it's the rhyme system.</p>
+
+    <div class="searchbar">
+      <input type="search" id="glossSearch" placeholder="Search the glossary — try “tonka”, “friend”, “high”…" aria-label="Search glossary">
+    </div>
+
+    <div class="gloss" id="glossGrid">
+      <div class="gcard" data-text="twizzy twizzies close friend twin brother day one"><span class="w">twizzy / twizzies</span><div class="m">Close friend, twin, brother. From <i>twin + -izzy</i>, coined by Yeat.</div><div class="u">“my twizzy” = my day-one. The single most portable Yeat word; it has a Wiktionary entry.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="tonka truck big luxury suv lamborghini urus bentley g-wagen money big body"><span class="w">Tonka / Tonka truck</span><div class="m">Big luxury SUV, esp. Lamborghini Urus (also Bentley / G-Wagen / big-body in context). From the Tonka toy truck — oversized, indestructible, childlike.</div><div class="u">“my money Tonka” = big-bodied, toy-like, unstoppable. Also a car, a lifestyle, a tour name (King Tonka).</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="luh lil little prefix"><span class="w">luh</span><div class="m">Lil / little. A prefix that makes anything smaller, cuter, more Yeat.</div><div class="u"><i>luh + noun</i>: luh geeky, luh shmunk, luh chonka, luh crank, luh birk. Productive — you can coin your own.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="geek geeky geekin luh geeky high percocet pills zoned out alter ego"><span class="w">geek / geeky / geekin'</span><div class="m">High (esp. on Percocet / pills), zoned out — “geeked out my body”. Also an alter ego (Luh Geeky) and a state of being.</div><div class="u">“geekin' on these Percs, I been on auto-pilot” — high as autopilot. The drug word that doubles as a mood word.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="krank kranky luh krank alter ego cranked wired crazy pitch shifted"><span class="w">krank / Kranky Kranky</span><div class="m">(a) Alter ego — pitch-shifted, aggressive Yeat. (b) As adjective / ad-lib: cranked-up, wired, crazy.</div><div class="u">The stimulant reading of “crank” in fan sources is fan inference, not Yeat-confirmed — don't assert it as fact. Use krank as a persona switch.</div><span class="conf-pill med">Confidence · Medium</span></div>
+      <div class="gcard" data-text="shmunk luh shmunk money pockets high rich sound word"><span class="w">shmunk / luh shmunk</span><div class="m">No stable dictionary meaning. A song title (“Shmunk” ft. YoungBoy); in “Rollin” context glossed as money-filled pockets (“they shmunkeh”).</div><div class="u">Best read as a nonsense rhyme-word for money / being up / being unbothered. Copy the method (invent a <i>shm-</i> word), not the word.</div><span class="conf-pill low">Confidence · Low — fan-inferred</span></div>
+      <div class="gcard" data-text="chonka luh chonka tonka chunky big car body money"><span class="w">chonka / luh chonka</span><div class="m">Variant of Tonka / chunky / big. “pull up luh chonka” (<i>Rav3 P4rty</i>).</div><div class="u">Same family as Tonka: big car, big body, big money. Attested in lyric summaries; no authoritative gloss.</div><span class="conf-pill low">Confidence · Low–Medium</span></div>
+      <div class="gcard" data-text="wonky luh wonky off wobbly high boot up"><span class="w">wonky / luh wonky</span><div class="m">Off, wobbly, high, out of it. “Luh wonky, luh wonky, I boot it up” (“Still Countin”).</div><div class="u">Ad-lib filler that rhymes inside the Tonka / crank / wonky chain. Fan summary only.</div><span class="conf-pill low">Confidence · Low — fan-inferred</span></div>
+      <div class="gcard" data-text="boot it up boot up get high start up chant"><span class="w">boot it up / boot up</span><div class="m">Get high / start up — drugs, or a song / system.</div><div class="u">Verb phrase, often repeated 3× as a chant.</div><span class="conf-pill med">Confidence · Medium</span></div>
+      <div class="gcard" data-text="bust down bust-down diamonds watch chain rollie wealth"><span class="w">bust down / bust-down</span><div class="m">Covered in diamonds — watch, chain, Rollie.</div><div class="u">Standard trap term; Yeat uses it constantly as a wealth proof.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="racks bands ms money stacks thousands millions"><span class="w">racks / bands / M's</span><div class="m">Money — stacks, thousands, millions. “Rackz Got Më”, “seven mil' on the table”.</div><div class="u">The unit of Yeat wealth. Always plural, always counted.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="perc percs x za lean drank drugs percocet xanax ecstasy cannabis"><span class="w">Perc / X / za / lean / drank</span><div class="m">Percocet, Xanax / ecstasy (“X”), cannabis (“za”), lean.</div><div class="u">Drug shorthand as a lexicon of excess — never explained, just listed. The exact pill in a given line is often ambiguous.</div><span class="conf-pill high">Confidence · High (in context)</span></div>
+      <div class="gcard" data-text="blicky glock mac stick gun threat"><span class="w">blicky / Glock / MAC / stick</span><div class="m">Gun. “I got my blicky tucked.”</div><div class="u">Threat image — usually tucked / in the Tonka, not a narrative.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="slime slatt crew close associate young thug ysl"><span class="w">slime / slatt</span><div class="m">Close associate / crew (Young Thug / YSL lineage). “my slime, my twizzy”.</div><div class="u">Crew word — borrowed, not Yeat-coined.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="yeat name yeet heat invented familiar"><span class="w">Yeat (the name)</span><div class="m">Said to be invented while high to sound familiar; also described as <i>yeet + heat</i>.</div><div class="u">The brand is itself a neologism.</div><span class="conf-pill high">Confidence · High</span></div>
+      <div class="gcard" data-text="umlaut e spelling titles branding"><span class="w">ë (umlaut E)</span><div class="m">Stylistic spelling in titles: <i>Up 2 Më, 2 Alivë, AftërLyfe, Lyfë, Gët Busy, Monëy So Big, Flawlëss</i>.</div><div class="u">No confirmed reason given by Yeat. Visual branding, not pronunciation — copy the idea of one consistent orthographic tic, not the ë itself, or it reads as cosplay.</div><span class="conf-pill high">Confidence · High (unexplained)</span></div>
+      <div class="gcard" data-text="king tonka purpose general aliases titles persona"><span class="w">King Tonka / Purpose General</span><div class="m">Aliases / titles. King Tonka = the Tonka persona as royalty; Purpose General = a later alias (listed on his Wikipedia infobox).</div><div class="u">Use as titles, not lyrics. Listed, not explained in sources.</div><span class="conf-pill med">Confidence · Medium</span></div>
+      <div class="gcard" data-text="bell bells church soundmark cue get busy"><span class="w">“the bell” / bells</span><div class="m">Church bells as a soundmark. Not a word — a cue: “here's a bell”, then bells ring for the rest of the track.</div><div class="u">The most Yeat sound there is.</div><span class="conf-pill high">Confidence · High</span></div>
+    </div>
+    <p class="empty-note hidden" id="glossEmpty">No glossary entry matches that search.</p>
+
+    <p style="color:var(--ink2);font-size:14.5px;margin-top:18px"><b style="color:var(--ink)">Other fingerprints:</b> <i>yeah, yeah (ayy, ayy, ayy)</i> as a bar-ender · <i>woo, woo, woo</i> · <i>ha, huh, whoa</i> as percussive ad-libs · <i>lil'</i> before almost anything · <i>big boy / big body</i> as intensifiers · <i>no more talk</i> as dismissal · and <i>“I just…”</i> as the verse opener — “I just pulled up…”, “I just poured…”, “I just bought…” — the present-tense arrival.</p>
+    <p style="color:var(--ink2);font-size:14.5px"><b style="color:var(--ink)">Don't over-claim:</b> there is no published Yeat dictionary. Fan sources gloss <i>shmunk, chonka, wonky, krank</i> differently; the safest position is that his neologisms are deliberately under-defined — their meaning is their sound and their in-group function. Coin <i>new</i> words in the same pattern instead of memorising a fake glossary.</p>
+  </section>
+
+  <!-- ================= FLOW ================= -->
+  <section id="flow">
+    <h2><span class="n">04</span> Flow &amp; rhyme</h2>
+    <p class="sec-lede">Every source that analyses him lands in the same place: <strong>flow, rhythm, and phonetic texture over complex rhyme schemes.</strong> A SongSense analysis of “Out thë Way” (AI-generated, but consistent with critic descriptions): “free verse structure with frequent use of simple end rhymes and slant rhymes… flow is malleable, speeding up and slowing down, and often incorporates stuttering, repetitive phrases that act as rhythmic stabs.” On “IDGAF”: a “staccato, often off-kilter flow that weaves in and out of the beat, punctuated by signature ad-libs… controlled chaos.”</p>
+
+    <div class="flow">
+      <div class="fcard"><span class="num">1</span><h3>One sound, hammered (AAAA)</h3><p>Simple, sticky, often monosyllabic end-rhymes — <i>Tonka / honka / wonka / crank / bank / drank</i> — one vowel held for 4–8 bars, then a switch. No multi-syllabic internal chains; the invented word exists to keep the rhyme going when English runs out.</p></div>
+      <div class="fcard"><span class="num">2</span><h3>Slant rhyme is a feature</h3><p><i>nerds / 'burbs / worse</i> — near-rhymes that sound right over a distorted 808 even if they don't rhyme on paper. A dark minor-key beat forgives a slant rhyme a clean beat would expose.</p></div>
+      <div class="fcard"><span class="num">3</span><h3>Repetition <i>is</i> the rhyme</h3><p>The hook is the rhyme scheme: the same phrase 3–4 times — “Luh crank, luh crank, luh crank”; “Flawless, flawless, flawless, flawless”; “Breathe, breathe, breathe, breathe.” That's why the songs work as loops — the loop is the song.</p></div>
+      <div class="fcard"><span class="num">4</span><h3>Anaphora / list rhyme</h3><p>“Flawlëss” is the textbook case — “Money on my watch… Money on my phone… Money on my chain… Money on my hat… Money on my Kool-Aid” — same syntax, same rhyme position, new image each line.</p></div>
+      <div class="fcard"><span class="num">5</span><h3>Pocket: behind, then on top</h3><p>Verses ride <i>behind</i> the beat — slurred, Auto-Tuned, almost spoken. Hooks sit <i>on top</i> — chanted, clipped, doubled. On <i>2093</i> the voice moves forward in the mix; before it, his voice “could often feel like just another element of the greater composition.”</p></div>
+      <div class="fcard"><span class="num">6</span><h3>Switches are signalled, not hidden</h3><p>A beat switch, a bell, a pitch-shift, a new alter ego, a sudden shout — that <i>is</i> the switch. “Power Trip” runs “a frantic beat switch… followed by a dreamy interlude.” In Yeat, a flow change is a scene change, often announced out loud.</p></div>
+      <div class="fcard"><span class="num">7</span><h3>Ad-libs are a second vocal track</h3><p><i>yeah, ayy, woo, huh, whoa, luh geek, twizzy</i> — they fill the negative space, answer the main line, and sometimes become the production. <i>The FADER</i>: Yeat turns a liked ad-lib into a GarageBand synth; the “Be Quiet” intro <i>FAWKKKK</i>s are “production texture… almost like [he's] an instrument.”</p></div>
+      <div class="fcard"><span class="num">8</span><h3>Delivery: three voices</h3><p>Auto-Tune-infused, narrow range, doubled lines, a signature preset from a vocal chain given by Weiland. In practice: high, pinched, melodic mumble on verses; shouted chant on hooks; whispered / pitch-shifted alter ego on bridges.</p></div>
+      <div class="fcard"><span class="num">9</span><h3>Structure is anti-structure</h3><p>No classic verse-chorus-verse. Typical song (2:00–3:30): intro ad-lib / producer tag → hook ×2 → verse (8–16 bars, one rhyme sound) → hook → verse 2 or beat switch → hook out. Songs are recorded quickly and never revisited — “I never touch anything after it's done” (<i>The FADER</i>). The song ends when the chant has done its work, not when a narrative resolves.</p></div>
+      <div class="fcard"><span class="num">10</span><h3>No writing, no punchline architecture</h3><p>He freestyles / punches in: “I don't write anything, everything just comes off the top… It could feel very personal, but then four bars later I'm shit talking” (<i>The FADER</i>). Few set-up / punchline couplets, few extended metaphors, few narrative arcs. The unit is the bar as a vibe — so don't write clever couplets and perform them flat; improvise 4-bar bursts and let the rhyme sound choose the next image.</p></div>
+    </div>
+
+    <div class="hookdemo">
+      <span class="k">The hook rule</span>
+      <div class="big">2–6 words. Repeat 3–4×.<br>That's the hook.</div>
+      <p>If the hook needs more than six words, cut it. Write the hook first, then let the verse prove it in images. If it doesn't work a cappella with a bell, it doesn't work.</p>
+    </div>
+  </section>
+
+  <!-- ================= THEMES ================= -->
+  <section id="themes">
+    <h2><span class="n">05</span> Themes &amp; imagery</h2>
+    <p class="sec-lede">No storytelling in the conventional sense — multiple sources agree his “storytelling and song meanings are essentially non-existent” and the fame is “mostly due to his flows and melody.” What he has instead is a <strong>closed image system</strong> — the same 8–10 images, recombined:</p>
+
+    <div class="themes">
+      <div class="theme"><h3>Money as a living thing</h3><span class="imgs">big body · twerkin' · dancing · honeybun · racks · bands · M's · seven mil' on the table</span><p>Money is not earned, it <i>moves, dances, grows</i>. “My money been twerkin', my money do dances” — money as a character, not a balance.</p></div>
+      <div class="theme"><h3>Cars as identity</h3><span class="imgs">Tonka / Urus · Bentley · Rolls Royce · Porsche Cayenne · GLE · Maybach truck</span><p>The car <i>is</i> the verse: arrival (“I just pulled up…”), escape, status. Tinted windows = privacy / paranoia.</p></div>
+      <div class="theme"><h3>Drugs as autopilot</h3><span class="imgs">Percs · X · za · lean / drank · boot up · geeked out my body · 5 a.m.</span><p>Not a party — a <i>state</i>: autopilot, faded vision, numbness as both a flex and a cost. “I been on drugs for a while, I can't seem to figure it out.”</p></div>
+      <div class="theme"><h3>Fashion as armour</h3><span class="imgs">bust-down Rollie · diamonds · Birkin · Marni · Cartier · Balenciaga · balaclava</span><p>Brands are proof, not taste. The balaclava is the counter-image: hidden face, visible wealth.</p></div>
+      <div class="theme"><h3>Paranoia / distrust</h3><span class="imgs">lookin' behind my back · one eye · can't trust myself · don't know where I sleep · rats</span><p>The dark side of the flex. “I can't even trust myself how can I trust you?” (“Got Rich”). “I bought a hotel, can't have this bitch know where the hell I sleep” (“Kant Changë”).</p></div>
+      <div class="theme"><h3>Crew / loyalty</h3><span class="imgs">twizzy · slime · brother · family · cult · hitters</span><p>The circle is small and armed. Loyalty is proved by who is in the Tonka, not by words. Outsiders are birds, burgers, clones, copycats.</p></div>
+      <div class="theme"><h3>Violence as punctuation</h3><span class="imgs">blicky tucked · Glock · MAC · stick · whacked · cook 'em</span><p>Threats are thrown in between flexes, not developed. Roughly one violent line per 8 bars is the ratio.</p></div>
+      <div class="theme"><h3>Fame / charts as proof</h3><span class="imgs">number one on these charts · M's on the first of the month · Devil on the phone</span><p>Success is counted, not narrated. Chart position is a lyric.</p></div>
+      <div class="theme"><h3>Dystopia / corporate power <span style="color:var(--muted);font-weight:500">(2093 onward)</span></h3><span class="imgs">Psycho CEO · Lyfestyle Corporation · corporate police state · bought the Earth · planet in my IV bag</span><p>Money + paranoia scaled up to planetary / sci-fi. The CEO is Yeat if he “continued with the drugs and took over the world” — a fan review's interpretation, not Yeat's words.</p></div>
+      <div class="theme"><h3>Love / night</h3><span class="imgs">lil' love · could've been love · 5 a.m. · neon · tinted windows · can't sleep</span><p>Romance is brief, conditional, usually a loss — the rare vulnerable song is about love that <i>didn't</i> happen. And the setting is always night: no daytime Yeat song exists in the canon. The closest thing to a moral in the whole catalogue: <i>get rich, stay geeked, trust no one, repeat.</i></p></div>
+    </div>
+
+    <div class="absent"><b>What's absent:</b> politics (except as dystopia), family (except as crew), place (Portland / LA are biographical, not lyrical), regret as a narrative, and any moral.</div>
+  </section>
+
+  <!-- ================= SONGS ================= -->
+  <section id="songs">
+    <h2><span class="n">06</span> The songs that teach it</h2>
+    <p class="sec-lede">Twenty representative songs — what each one does lyrically, and the one move worth stealing. Short quoted fragments only; summaries are analysis, not lyric reproduction.</p>
+
+    <div class="songs">
+      <div class="song"><span class="t">Monëy So Big</span> <span class="meta">Up 2 Më · 2021</span><p>Money personified. The hook turns cash into a big-bodied toy: “my money big body, my money Tonka.” Then money dances, copycats are birds, a fifty band becomes a honeybun.</p><div class="steal"><b>Steal</b>One image (money = Tonka) + one verb (twerkin' / dancing) + one dismissal.</div></div>
+      <div class="song"><span class="t">Gët Busy</span> <span class="meta">Up 2 Më · 2021 · prod. Flansie &amp; Skimayne</span><p>Meta-hook as brand. “this song already was turnt but here's a bell” <i>announces</i> the bell — then bells ring for the rest of the track.</p><div class="steal"><b>Steal</b>Announce your own sound cue in the lyric — the song talking about itself.</div></div>
+      <div class="song"><span class="t">Turban</span> <span class="meta">Up 2 Më · 2021</span><p>Wrapped-voice metaphor. Layered ad-libs = wrapped head; pounding 808s + bell synths = neon night drive. Repetition as trance.</p><div class="steal"><b>Steal</b>Use a clothing / wrapping image to describe the vocal stack itself.</div></div>
+      <div class="song"><span class="t">Sorry Bout That</span> <span class="meta">4L · 2021</span><p>Apology as flex. The title says sorry; the content does not. The Yeat contradiction in miniature: polite frame, arrogant bars.</p><div class="steal"><b>Steal</b>A soft title / hook over hard bars.</div></div>
+      <div class="song"><span class="t">Poppin</span> <span class="meta">2 Alivë · 2022 · prod. benjicold</span><p>Arrival anthem. First track, first statement: I'm here, I'm poppin, everyone else is late.</p><div class="steal"><b>Steal</b>Open with a 2-bar arrival, no intro.</div></div>
+      <div class="song"><span class="t">Rackz Got Më</span> <span class="meta">2 Alivë · 2022 · ft. Gunna</span><p>Money as possession. The racks <i>have</i> him, not the other way round.</p><div class="steal"><b>Steal</b>Invert the subject — let the money / night / drug be the actor.</div></div>
+      <div class="song"><span class="t">Still Countin</span> <span class="meta">2 Alivë · 2022</span><p>Counting as hook. “Racks came in, I was still in the Tonka” / “Seven mil' on the table and I'm still sayin' Tonka” — wealth doesn't change the car; the car <i>is</i> the wealth.</p><div class="steal"><b>Steal</b>A counting hook — still countin' = still here.</div></div>
+      <div class="song"><span class="t">Talk</span> <span class="meta">Lyfë · 2022</span><p>Fan-creed + chart flex. Opens with a (reported) quote from fans shut out of a cancelled Feb 2022 show, then lists diamonds, bust-down watches, Tonka — “all of my fans is my family, my cult, my brother, my slime, my twizzy.”</p><div class="steal"><b>Steal</b>Name the circle in one line — family / cult / brother / slime / twizzy — as a loyalty test.</div></div>
+      <div class="song"><span class="t">Flawlëss</span> <span class="meta">Lyfë · 2022 · ft. Lil Uzi Vert</span><p>Anaphora list. “Money on my watch… Money on my phone… Money on my chain…” — same frame, new luxury each line; “Take a Perc' in the Tonka, that's it.”</p><div class="steal"><b>Steal</b>The anaphora template, in structure — see the PAYDAY section.</div></div>
+      <div class="song"><span class="t">Out thë Way</span> <span class="meta">Lyfë · 2022 · BNYX &amp; Snapz</span><p>Flow over meaning. Simple slant rhymes, syncopation, stuttering phrases as rhythmic stabs.</p><div class="steal"><b>Steal</b>If a line doesn't rhyme perfectly, stutter it until it does.</div></div>
+      <div class="song"><span class="t">Rav3 P4rty</span> <span class="meta">AftërLyfe · 2023 · ft. Kranky Kranky</span><p>Alter-ego rave. Pitch-shifted Yeat as a second rapper, “pull up luh chonka” energy, overwhelming bass.</p><div class="steal"><b>Steal</b>A pitch-shifted second voice for the bridge / breakdown.</div></div>
+      <div class="song"><span class="t">No Morë Talk</span> <span class="meta">AftërLyfe · 2023</span><p>Dismissal as opener. No more talk — action only.</p><div class="steal"><b>Steal</b>A 1-line hook that ends the conversation.</div></div>
+      <div class="song"><span class="t">IDGAF</span> <span class="meta">Drake ft. Yeat · For All the Dogs · 2023</span><p>Yeat as the hook. Drake steps aside; Yeat does hook + verse in his chaotic, ad-lib-heavy mode over BNYX's bass-heavy rage beat, after an ethereal Azimuth sample intro.</p><div class="steal"><b>Steal</b>Let the hook voice be <i>more</i> Yeat than the verse voice.</div></div>
+      <div class="song"><span class="t">Breathe</span> <span class="meta">2093 · 2024</span><p>Dystopian menace. Heavy bass, sinister vocal — “I was bored, bought a jet”: boredom as a reason to buy a jet.</p><div class="steal"><b>Steal</b>Boredom / numbness as a flex — “I was bored, so I…”</div></div>
+      <div class="song"><span class="t">If We Being Rëal</span> <span class="meta">2093 · 2024</span><p>Vulnerable Yeat. “I had a little, little love… I would never feel nothing” — love that could have been, felt as numbness.</p><div class="steal"><b>Steal</b>One vulnerable line in a flex song — it lands <i>because</i> everything else is armour.</div></div>
+      <div class="song"><span class="t">Psycho CEO</span> <span class="meta">2093 · 2024</span><p>Persona as concept. Monk-like chant, layered harmonies — “five different Yeats having a conversation” — evil-CEO first person.</p><div class="steal"><b>Steal</b>Give the song a job title — CEO, general, king — and rap <i>as</i> the title.</div></div>
+      <div class="song"><span class="t">Geek Time</span> <span class="meta">Lyfestyle · 2024</span><p>Mission statement. Opener, high-octane return, geek as a <i>time</i>, not a state.</p><div class="steal"><b>Steal</b>“[X] time” as a hook.</div></div>
+      <div class="song"><span class="t">Speedball</span> <span class="meta">Lyfestyle · 2024</span><p>Blitzkrieg flow. Pitter-pattering, fast, dense — the <i>Lyfestyle</i> answer to <i>2093</i>'s slowness.</p><div class="steal"><b>Steal</b>A 16th-note burst section over a half-time 808, then a sudden stop.</div></div>
+      <div class="song"><span class="t">The Bell</span> <span class="meta">Single · 2025</span><p>Self-mythology. A whole single named for his soundmark.</p><div class="steal"><b>Steal</b>Name the song after its own sound.</div></div>
+      <div class="song"><span class="t">Made It on Our Own</span> <span class="meta">with EsDeeKid · 2026</span><p>Independence + cost. The hook is a mantra (“we made it on our own”); the verses are the cost — “ballied up in this club light”, “slumpin' in Maybach truck”, “vision faded.”</p><div class="steal"><b>Steal</b>A proud hook + a blurred verse — the contrast is the song.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= PAYDAY ================= -->
+  <section id="payday">
+    <div class="payday">
+      <h2><span class="n">07</span> Use it on PAYDAY</h2>
+      <p class="sec-lede" style="margin-bottom:0">The transfer target: a dark late-night trap beat — <b>168 BPM, D minor, half-time</b>.</p>
+
+      <div class="tempo">
+        <div class="cell"><b>168 BPM</b><span>on the DAW grid</span></div>
+        <div class="cell"><b>≈ 84 BPM</b><span>what it <i>feels</i> like, half-time</span></div>
+        <div class="cell"><b>D minor</b><span>Dm – B♭ – F – C, or Dm – Am – B♭ – Gm</span></div>
+      </div>
+      <p style="color:var(--ink2);font-size:14.5px;margin:0">The half-time feel is an advantage, not a problem: it gives you the space Yeat uses on <i>2093</i> and on hooks — long 808 notes, a bell that rings <i>out</i>, a chant that breathes. Don't cram a double-time flow over it; write at the 84 BPM felt tempo and let the hi-hats do the 168 work. Keep the bass on D / A, let a high bell / pluck play a simple D–F–A minor arpeggio, and keep the lyric in that minor mood — no major-key uplift in the hook. Exact BPMs for Yeat's own songs were <b>not verified</b> in this study — don't cite one.</p>
+
+      <h3 style="margin-top:24px">The 5 copyable devices, in priority order</h3>
+      <div class="devices">
+        <div class="device"><h3>1 · One-phrase hook, repeated 3–4×</h3><p>Pick <i>one</i> frame and don't add a second idea: <code>[X] time</code> · <code>My money [verb]</code> — money as a character · <code>I just pulled up in the…</code> · <code>No more talk</code> — dismissal · <code>Still countin'</code> — counting. Write the hook first; the verse proves it in images.</p></div>
+        <div class="device"><h3>2 · Invent one word, use it 3 times</h3><p>Don't reuse <i>twizzy / Tonka</i> verbatim unless you want a direct Yeat reference — it reads as imitation and hands your hook to his brand. Coin your own in his pattern: a familiar word (twin, money, night, payday, dark) + <code>-izzy / -y / -a / -unk / -onka</code>, or prefix it with <code>luh</code>. Use it as the end-rhyme, an ad-lib, and the bridge persona. If listeners can chant it after one listen, it worked.</p></div>
+        <div class="device"><h3>3 · Anaphora list verse (the “Flawlëss” template)</h3><p>4–6 lines, same syntax, new image each line: <code>Money on my [A]… Money on my [B]…</code> Swap the subject — “Night on my…”, “Payday on my…”, “Dark on my…”. The rhyme is the <i>frame</i>, not the end word — that's why it's fast to write and sounds inevitable.</p></div>
+        <div class="device"><h3>4 · Ad-libs as a second instrument</h3><p>Map them before the verse: bar-end <code>yeah (ayy, ayy)</code> after every 2nd bar · a whispered, pitch-shifted repeat of the last word as the off-beat answer · an octave-up stack on the hook's 2nd repeat · one <i>named</i> sound cue — announce it once (“here's a bell”), then let it recur wordlessly. Yeat turns a liked ad-lib into a synth (<i>The FADER</i>) — sing a nonsense ad-lib, sample it, put it in the beat.</p></div>
+        <div class="device"><h3>5 · One rhyme sound per 8 bars</h3><p>Pick a vowel (<code>-ay / -onk / -eek</code> sits well in D minor's dark pocket) and hold it for 8 bars, using slant rhymes and your invented word to keep it alive. Then switch the sound — with a beat drop, a bell, or a pitch-shifted voice. That switch <i>is</i> the structure. Don't change rhyme sound every couplet; the power is staying on one sound until it becomes a chant.</p></div>
+        <div class="device"><h3>The image ratio</h3><p>Per 8 bars, keep Yeat's mix: <b>~3 flex images : 1 paranoia image : 1 drug image : 1 threat image.</b> Slots to recombine — payday / check / still countin' · late-night drive, tinted windows, 5 a.m., “I just pulled up…” · bust-down watch, diamonds, masked up · can't trust myself / anyone, lookin' behind my back, don't know where I sleep, everyone wants a cut · one invented crew word, family / cult / brother in one line · CEO / general / king title, bought the night, planet-scale flex.</p></div>
+      </div>
+
+      <div class="skel">
+        <h3>Song skeleton — 84 BPM felt / 168 half-time (~1:50–2:30, Yeat length)</h3>
+        <div class="skel-row"><span class="time">0:00</span><span class="part">Intro · 4 bars</span><span class="desc">Bell / D-minor pluck alone, one whispered ad-lib.</span></div>
+        <div class="skel-row"><span class="time">0:08</span><span class="part">Hook · 8 bars</span><span class="desc">One phrase ×4, doubled vocal, 808 enters bar 3. Chant, don't sing.</span></div>
+        <div class="skel-row"><span class="time">0:24</span><span class="part">Verse 1 · 16 bars</span><span class="desc">Laid-back, behind the snare. Bars 1–8: anaphora list (money / night / car). Bars 9–16: the paranoia turn — “can't trust…”, “lookin' behind…” — one violent image, one drug image, then back to money.</span></div>
+        <div class="skel-row"><span class="time">0:56</span><span class="part">Hook · 8 bars</span><span class="desc">Same phrase, add the octave stack + bell.</span></div>
+        <div class="skel-row"><span class="time">1:12</span><span class="part">Verse 2 / Bridge · 8 bars</span><span class="desc">Pitch-shifted / whispered alter ego — your Kranky Kranky. Faster, stuttered, one word repeated 3×.</span></div>
+        <div class="skel-row"><span class="time">1:28</span><span class="part">Beat switch / drop · 4 bars</span><span class="desc">808 slide, bell alone, silence.</span></div>
+        <div class="skel-row"><span class="time">1:36</span><span class="part">Hook out · 8 bars</span><span class="desc">Hook ×4, ad-libs take over, end on the bell. Don't stretch to 3:30 unless the chant earns it.</span></div>
+        <p style="color:var(--ink2);font-size:14px;margin:14px 0 0"><b style="color:var(--ink)">Pocket, bar by bar:</b> Verse — 6–9 syllables per bar, landing just after the snare, a full beat of space at the end of every 2nd bar for an ad-lib. Hook — 3–5 syllables per bar, dead on beats 1 &amp; 3, no syncopation; chantable by a crowd that's never heard it. Bridge — 10–12 syllables per bar in a burst, then a 2-bar stop, so the hook feels bigger when it returns.</p>
+      </div>
+
+      <div class="builder">
+        <h3>Hook builder — the method, not his words</h3>
+        <p>Fill the slots with your own specifics. It builds the frame live — nothing is saved or sent anywhere.</p>
+        <div class="fields">
+          <input id="bWord" type="text" placeholder="Your word — e.g. payday" aria-label="Your word">
+          <input id="bSuffix" type="text" placeholder="Suffix — izzy, onka, unk…" aria-label="Suffix">
+          <input id="bPlace" type="text" placeholder="Night / car — e.g. the Tonka-scale SUV" aria-label="Arrival image">
+        </div>
+        <div class="out" id="bOut">Your hook appears here</div>
+        <button type="button" id="bBtn">Build the frame</button>
+      </div>
+
+      <div class="dodont">
+        <div class="dd do"><h3>Do</h3><ul>
+          <li>Freestyle 4-bar bursts over the loop, punch in, keep the best 8 — his actual method (<i>The FADER</i>). Written on paper first, it will sound written.</li>
+          <li>Record the hook before the verse.</li>
+          <li>Use D minor's darkness — paranoia, night, distrust. “Got Rich”, “Kant Changë”, “Breathe” are better PAYDAY models than “Rich Minion”.</li>
+          <li>Make the bell a lyric: announce it once, then let it punctuate the hook.</li>
+          <li>End on a chant, not a punchline.</li>
+        </ul></div>
+        <div class="dd dont"><h3>Don't</h3><ul>
+          <li>Don't copy <i>twizzy / Tonka / luh geeky</i> verbatim as your own slang — it reads as a Yeat cover.</li>
+          <li>Don't fill every beat with words. The 808 and the bell <i>are</i> lyrics.</li>
+          <li>Don't do a 22-track album's worth of ideas in one song. One hook, one rhyme sound, one invented word, one paranoia turn.</li>
+          <li>Don't claim a Yeat BPM, key, or drug definition you haven't verified — see below.</li>
+        </ul></div>
+      </div>
+
+      <div class="exercise">
+        <h3>The 20-minute Yeat-method exercise</h3>
+        <ol>
+          <li>Loop the D-minor beat, half-time, for 10 minutes. Don't write.</li>
+          <li>Freestyle 4-bar bursts, phone recording, no paper. Keep any burst where a <i>sound</i> repeats.</li>
+          <li>Pick the best 2-word phrase from those bursts. That's the hook. Repeat it 4×.</li>
+          <li>Invent one word that rhymes with the hook. Use it as the last word of bars 4 and 8.</li>
+          <li>Now write on paper: one anaphora list of 4 lines proving the hook.</li>
+          <li>Add one paranoia line, one drug line, one threat line — one each, no more.</li>
+          <li>Record ad-libs as a separate pass, answering every 2nd bar. Turn your favourite ad-lib into a synth / bell layer.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAVEATS ================= -->
+  <section id="caveats">
+    <h2><span class="n">08</span> Not verified — read this plainly</h2>
+    <div class="caveats">
+      <ul>
+        <li><b>Per-song BPMs and keys.</b> No reliable per-song BPM / key table was found in reviewed sources. Don't cite a Yeat song as “X BPM” or “in D minor” — PAYDAY's 168 BPM / D minor is the brief, not a Yeat fact.</li>
+        <li><b><i>shmunk, chonka, wonky,</i> and the drug sense of <i>krank</i>.</b> Attested in lyrics / fan summaries, but no authoritative Yeat definition exists. Treat all four as sound-words.</li>
+        <li><b>Early-work lyrics (2018–2020).</b> No reviewed lyric source was found for the first six releases. Genius / fan archives may hold them; they were not verified here.</li>
+        <li><b><i>4L</i> date.</b> 10 Jun 2021 (discography table) vs. 11 Jun 2021 (main Yeat page). Use “June 2021” if precision matters.</li>
+        <li><b><i>ADL</i> feature credits.</b> Sources conflict — “Kylie Jenner” vs. “King Kylie”, plus Grimes, Kid Cudi, and an Elton John sample / interpolation whose exact nature is unverified. Not asserted here.</li>
+        <li><b>Don Toliver collaborative album.</b> Reported by <i>Pitchfork</i> in March 2025, then removed from the article. No release verified.</li>
+        <li><b><i>Reborn</i> (7th album).</b> Mentioned in fan-wiki / review sources only. No date, tracklist, or label confirmation.</li>
+        <li><b>“On Nothing” as a Travis Scott diss</b> and the <b>Talking Ben “How It Go”</b> story both come from fan / social sources — intent and the planned feature are unverified.</li>
+        <li><b>Lyric accuracy.</b> Every fragment quoted here is a short quote from secondary summaries (lyric-meaning sites, reviews, Wikipedia) — not from a licensed full-lyric transcription checked line by line. Full lyrics were deliberately not reproduced. To quote Yeat exactly, check Genius / the official lyric video for that song first.</li>
+        <li><b>Sales figures</b> for <i>Cocoon</i> (~14,000 units) and <i>Lyfestyle</i> (89,000) come from Wikipedia / secondary summaries and may be revised. <b>Reception</b> of <i>ADL</i> and <i>Cocoon</i> rests on fan wikis and a single <i>Rolling Stone</i> review, not a Metacritic consensus — provisional.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section id="sources">
+    <h2><span class="n">09</span> Sources</h2>
+    <p class="sec-lede">All read 6 Nov 2026. “AI-generated” analyses are used as flow description only, never as primary lyric proof; fan-wiki summaries are used for reception claims only.</p>
+    <ol class="sources">
+      <li>Wikipedia — Yeat discography. <a href="https://en.wikipedia.org/wiki/Yeat_discography">https://en.wikipedia.org/wiki/Yeat_discography</a> — discography counts, all dates, chart peaks, certifications.</li>
+      <li>Wikipedia — Yeat. <a href="https://en.wikipedia.org/wiki/Yeat">https://en.wikipedia.org/wiki/Yeat</a> — biography, style, slang, bells, career narrative.</li>
+      <li>The FADER — “Yeat, Inc.” by Vivian Medithi, 17 Oct 2024. <a href="http://www.TheFADER.com/2024/10/17/yeat-lyfestyle-album-synthetic-producer-interview">http://www.TheFADER.com/2024/10/17/yeat-lyfestyle-album-synthetic-producer-interview</a> — verified live. Freestyle process, Synthetic / Hologram, ad-libs as production, <i>Lyfestyle</i> as “normal rap shit”.</li>
+      <li>Wikipedia — 2093 (album). <a href="https://en.wikipedia.org/wiki/2093_(album)">https://en.wikipedia.org/wiki/2093_(album)</a> — dystopian / corporate police state theme, Metacritic 62, Pitchfork 5.8.</li>
+      <li>Wikipedia — Lyfestyle. <a href="https://en.wikipedia.org/wiki/Lyfestyle">https://en.wikipedia.org/wiki/Lyfestyle</a> — No. 1 debut, guests, looped tracks, Metacritic 63.</li>
+      <li>Wikipedia — Afterlyfe. <a href="https://en.wikipedia.org/wiki/Afterlyfe">https://en.wikipedia.org/wiki/Afterlyfe</a> — 22 tracks, alter egos Kranky Kranky / Luh Geeky, YoungBoy feature.</li>
+      <li>Wikipedia — Cocoon (EP). <a href="https://en.wikipedia.org/wiki/Cocoon_(EP)">https://en.wikipedia.org/wiki/Cocoon_(EP)</a> — 18 Sep 2026, 7 tracks, Drake feature, Rolling Stone 2/5.</li>
+      <li>Albums in Order — Yeat albums in order. <a href="https://albumsinorder.com/yeat-albums-in-order/">https://albumsinorder.com/yeat-albums-in-order/</a> — full <i>2 Alivë</i> and <i>Lyfestyle</i> tracklists.</li>
+      <li>Qobuz — Yeat. <a href="https://www.qobuz.com/us-en/interpreter/yeat/8094636">https://www.qobuz.com/us-en/interpreter/yeat/8094636</a> · <a href="https://www.qobuz.com/dk-en/album/2-alive-yeat/nsw68e4zo3dbb">2 Alivë</a> · <a href="https://www.qobuz.com/se-en/album/afterlyfe-yeat/v6aixb5ehztkb">AftërLyfe</a> — AllMusic / Qobuz reviews.</li>
+      <li>Wiktionary — twizzy. <a href="https://en.wiktionary.org/wiki/twizzy">https://en.wiktionary.org/wiki/twizzy</a> — twin + -izzy, coined by Yeat.</li>
+      <li>KXCI — Artist Profile: Yeat. <a href="https://kxci.org/podcast/artist-profile-yeat-with-quaviar-windlebug/">https://kxci.org/podcast/artist-profile-yeat-with-quaviar-windlebug/</a> — Tonka = Lamborghini Urus, ë unexplained.</li>
+      <li>iSpyTunes — Best Yeat Songs. <a href="https://www.ispytunes.com/post/best-yeat-songs">https://www.ispytunes.com/post/best-yeat-songs</a> — <i>luh</i> = lil; luh geeky / luh shmunk.</li>
+      <li>SongSense — Out thë Way / IDGAF (AI-generated). <a href="https://songsense.io/yeat/out-the-way">https://songsense.io/yeat/out-the-way</a> · <a href="https://songsense.io/drake/idgaf-feat-yeat">https://songsense.io/drake/idgaf-feat-yeat</a> — simple / slant rhyme, syncopation, stuttering, staccato flow.</li>
+      <li>AuralCrave — Talk / Flawless. <a href="https://auralcrave.com/en/2022/09/09/yeat-talk-the-song-lyrics-and-their-meaning/">Talk</a> · <a href="https://auralcrave.com/en/2022/09/13/yeat-flawless-the-song-lyrics-and-their-meaning/">Flawlëss</a> — fan-creed, anaphora.</li>
+      <li>Lyreka — Get Busy / Money So Big / Got Rich / Turban. <a href="https://www.lyreka.com/song/yeat-get-busy-lyrics">Get Busy</a> · <a href="https://www.lyreka.com/song/yeat-money-so-big-lyrics/8799">Money So Big</a> · <a href="https://www.lyreka.com/song/yeat-got-rich-lyrics">Got Rich</a> · <a href="https://www.lyreka.com/song/yeat-turban-lyrics">Turban</a> — bell payoff, money-as-character, paranoia.</li>
+      <li>Penn State / Bellisario — 2093 review. <a href="https://bellisariostudentmedia.psu.edu/story/2093-yeat-album-review">https://bellisariostudentmedia.psu.edu/story/2093-yeat-album-review</a> — slower tempo, voice forward.</li>
+      <li>HipHopVR — 2093 review. <a href="https://hiphopvr.com/yate-2093-album-review/">https://hiphopvr.com/yate-2093-album-review/</a> — Psycho CEO, Power Trip beat switch.</li>
+      <li>Badiyaa — Luh Leakyz Vol. 1. <a href="https://badiyaa.com/yeat-luh-leakyz-vol-1-leak-tape/">https://badiyaa.com/yeat-luh-leakyz-vol-1-leak-tape/</a> — 14-track list, 23 Oct 2026, only guest Summrs.</li>
+      <li>Legends Will Never Die — Yeat tag. <a href="http://legendswillneverdie.com/tag/yeat/">http://legendswillneverdie.com/tag/yeat/</a> — <i>Cocoon</i> / <i>Luh Leakyz</i> / <i>ADL</i> reception.</li>
+      <li>OSA Telegraph — The Phenomenon of Yeat. <a href="http://www.osatelegraph.org/artmusic/the-phenomenon-of-yeat">http://www.osatelegraph.org/artmusic/the-phenomenon-of-yeat</a> — flow / melody over storytelling; made-up words as rhyme system.</li>
+      <li>E-journal Unmas — Slang in 2 Alivë (Geëk Pack). <a href="https://e-journal.unmas.ac.id/index.php/literates/article/download/8543/6431/20095">https://e-journal.unmas.ac.id/index.php/literates/article/download/8543/6431/20095</a> — 41 slang tokens in 5 songs.</li>
+      <li>LyricsMeanings — Holy 1 / Kant Changë. <a href="https://lyricsmeanings.com/yeat-holy-1">Holy 1</a> · <a href="https://lyricsmeanings.com/yeat-kant-change">Kant Changë</a> — paranoia / hotel / drugs themes.</li>
+      <li>Last.fm / NamuWiki — Yeat wiki (fan-wiki summaries, reception only). <a href="https://www.last.fm/music/Yeat/+wiki">https://www.last.fm/music/Yeat/+wiki</a> · <a href="https://en.namu.wiki/w/Yeat">https://en.namu.wiki/w/Yeat</a></li>
+      <li>Universal Music NZ — Get to Know Yeat. <a href="https://umusic.co.nz/umusic/get-to-know-yeat/">https://umusic.co.nz/umusic/get-to-know-yeat/</a> — Rich Minion, IDGAF, The Bell, ADL tease.</li>
+    </ol>
+  </section>
+
+  <footer>Yeat Lyrics Study — built from web research read 6 Nov 2026. Short lyric fragments are quoted for analysis only; no full lyrics are reproduced. Unverified items are marked as such throughout.</footer>
+</div>
+
+<script>
+  // Discography filter
+  (function(){
+    var btns = document.querySelectorAll('.filters button');
+    var rows = document.querySelectorAll('#timeline .release');
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true');
+        var f = btn.getAttribute('data-filter');
+        rows.forEach(function(r){
+          r.classList.toggle('hidden', f !== 'all' && r.getAttribute('data-type') !== f);
+        });
+      });
+    });
+  })();
+
+  // Glossary search
+  (function(){
+    var input = document.getElementById('glossSearch');
+    var cards = document.querySelectorAll('#glossGrid .gcard');
+    var empty = document.getElementById('glossEmpty');
+    input.addEventListener('input', function(){
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function(c){
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1 || (c.getAttribute('data-text')||'').indexOf(q) !== -1;
+        c.classList.toggle('hidden', !hit);
+        if (hit) visible++;
+      });
+      empty.classList.toggle('hidden', visible !== 0);
+    });
+  })();
+
+  // Hook builder — frame only, user's own words, nothing stored
+  (function(){
+    var btn = document.getElementById('bBtn');
+    var out = document.getElementById('bOut');
+    btn.addEventListener('click', function(){
+      var word = document.getElementById('bWord').value.trim();
+      var suffix = document.getElementById('bSuffix').value.trim().replace(/^-/, '');
+      var place = document.getElementById('bPlace').value.trim();
+      if (!word) { out.textContent = 'Start with one word — your hook word.'; return; }
+      var coined = suffix ? word + suffix : word;
+      var lines = [
+        word + ' time, ' + word + ' time',
+        'luh ' + coined + ', still countin\u2019',
+        place ? 'I just pulled up in the ' + place : 'I just pulled up\u2026',
+        word + ' on my watch, ' + word + ' on my chain'
+      ];
+      out.textContent = lines.join('  ·  ');
+    });
+  })();
+
+  // Super Muse login — buttons reveal the form; 18+ and Terms unlock submit.
+  // Session state is held in memory only for this page view.
+  (function(){
+    var btnRow = document.getElementById('smBtnRow');
+    var formWrap = document.getElementById('smFormWrap');
+    var signed = document.getElementById('smSigned');
+    var openLogin = document.getElementById('smOpenLogin');
+    var openSignup = document.getElementById('smOpenSignup');
+    var closeBtn = document.getElementById('smClose');
+    var form = document.getElementById('smForm');
+    var title = document.getElementById('smTitle');
+    var sub = document.getElementById('smSub');
+    var email = document.getElementById('smEmail');
+    var password = document.getElementById('smPassword');
+    var pwHint = document.getElementById('smPwHint');
+    var showPw = document.getElementById('smShowPw');
+    var age = document.getElementById('smAge');
+    var terms = document.getElementById('smTerms');
+    var termsToggle = document.getElementById('smTermsToggle');
+    var termsPanel = document.getElementById('smTermsPanel');
+    var status = document.getElementById('smStatus');
+    var errorBox = document.getElementById('smError');
+    var submit = document.getElementById('smSubmit');
+    var switchBtn = document.getElementById('smSwitch');
+    var note = document.getElementById('smNote');
+    var who = document.getElementById('smWho');
+    var avatar = document.getElementById('smAvatar');
+    var logout = document.getElementById('smLogout');
+    var mode = 'login';
+
+    function verified(){ return age.checked && terms.checked; }
+    function submitLabel(){ return mode === 'signup' ? 'Create account' : 'Log in'; }
+
+    function refresh(){
+      var ok = verified();
+      submit.disabled = !ok;
+      submit.textContent = submitLabel();
+      switchBtn.textContent = mode === 'login' ? 'Sign up' : 'Log in';
+      title.textContent = mode === 'login' ? 'Welcome back' : 'Create your account';
+      sub.textContent = mode === 'login'
+        ? 'Enter your email and password, verify you\u2019re 18+ and agree to the terms, and the Log in button unlocks.'
+        : 'Pick an email and a password with 8 or more characters, then verify you\u2019re 18+ and agree to the terms to unlock Create account.';
+      pwHint.textContent = mode === 'signup' ? '\u00B7 8+ characters' : '';
+      password.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+      note.textContent = mode === 'login'
+        ? 'No account yet? Tap Sign up to open the sign up form.'
+        : 'Already have an account? Tap Log in to go back.';
+      status.textContent = ok
+        ? 'Verified \u2014 the ' + submitLabel() + ' button is unlocked.'
+        : 'Check both boxes to unlock the ' + submitLabel() + ' button.';
+      status.classList.toggle('ok', ok);
+    }
+    function setError(msg){
+      if (msg) { errorBox.textContent = msg; errorBox.classList.remove('hidden'); }
+      else { errorBox.textContent = ''; errorBox.classList.add('hidden'); }
+    }
+    function openForm(nextMode){
+      mode = nextMode;
+      setError('');
+      btnRow.classList.add('hidden');
+      signed.classList.add('hidden');
+      formWrap.classList.remove('hidden');
+      openLogin.setAttribute('aria-expanded','true');
+      openSignup.setAttribute('aria-expanded','true');
+      refresh();
+      email.focus();
+    }
+    function closeForm(){
+      formWrap.classList.add('hidden');
+      btnRow.classList.remove('hidden');
+      openLogin.setAttribute('aria-expanded','false');
+      openSignup.setAttribute('aria-expanded','false');
+      setError('');
+    }
+
+    openLogin.addEventListener('click', function(){ openForm('login'); });
+    openSignup.addEventListener('click', function(){ openForm('signup'); });
+    closeBtn.addEventListener('click', closeForm);
+    switchBtn.addEventListener('click', function(){
+      mode = mode === 'login' ? 'signup' : 'login';
+      setError('');
+      refresh();
+    });
+    age.addEventListener('change', refresh);
+    terms.addEventListener('change', refresh);
+    termsToggle.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var open = termsPanel.classList.toggle('hidden') === false;
+      termsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    showPw.addEventListener('click', function(){
+      var show = password.type === 'password';
+      password.type = show ? 'text' : 'password';
+      showPw.textContent = show ? 'Hide' : 'Show';
+      showPw.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      setError('');
+      if (!verified()) { setError('Confirm you are 18 or older and agree to the Terms & Conditions to unlock the button.'); return; }
+      var em = email.value.trim();
+      if (!em) { setError('Enter your email.'); return; }
+      if (em.indexOf('@') === -1) { setError('Enter a valid email.'); return; }
+      if (mode === 'signup' && password.value.length < 8) { setError('Password needs at least 8 characters.'); return; }
+      if (mode === 'login' && !password.value) { setError('Enter your password.'); return; }
+      who.textContent = em;
+      avatar.textContent = em.charAt(0).toUpperCase() || 'U';
+      formWrap.classList.add('hidden');
+      btnRow.classList.add('hidden');
+      signed.classList.remove('hidden');
+    });
+    logout.addEventListener('click', function(){
+      signed.classList.add('hidden');
+      formWrap.classList.add('hidden');
+      btnRow.classList.remove('hidden');
+      mode = 'login';
+      email.value = '';
+      password.value = '';
+      password.type = 'password';
+      showPw.textContent = 'Show';
+      age.checked = false;
+      terms.checked = false;
+      termsPanel.classList.add('hidden');
+      termsToggle.setAttribute('aria-expanded','false');
+      openLogin.setAttribute('aria-expanded','false');
+      openSignup.setAttribute('aria-expanded','false');
+      setError('');
+      refresh();
+    });
+    refresh();
+  })();
+</script>
+</body>
+</html>
