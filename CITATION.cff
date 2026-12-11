@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: yeat-lyrics-study-space
+version: 0.1.0
+date-released: 2026-12-10
+abstract: "Backup snapshot of the Muse space 'Yeat Lyrics Study' (slug yeat-lyrics-study): a study of Yeat's lyrics, discography, themes, glossary and flow."
+authors:
+  - name: MuseAiBot
+    affiliation: Muse AI
+    orcid: ""
+repository-code: "https://github.com/MuseAiBot/yeat-lyrics-study-space"
+url: "https://museaibot.github.io/yeat-lyrics-study-space/"
+license: MIT
+keywords:
+  - museaiagent
+  - museaiagentic
+  - museaiagents
+  - museaibymeta
+  - museaichat
+  - museaicodes
+  - museaimeta
+  - museaimodel
