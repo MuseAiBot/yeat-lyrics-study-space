@@ -1,3 +1,5 @@
+> Status: BACKUP SNAPSHOT, saved Dec 10, 2026 unless README says otherwise. Not live canonical.
+
 # Yeat Lyrics Study — Space Backup
 
 ![yeat-lyrics-study-space](assets/hero.svg)
