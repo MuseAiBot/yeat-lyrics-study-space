@@ -2,7 +2,6 @@
 
 # Yeat Lyrics Study — Space Backup
 
-![yeat-lyrics-study-space](assets/hero.svg)
 
 Backup snapshot of the Muse space **Yeat Lyrics Study** (slug: `yeat-lyrics-study`), saved **Dec 10, 2026**, in case the space is lost.
 
